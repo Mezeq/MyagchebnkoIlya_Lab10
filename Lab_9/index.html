@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ru">
+ <head>
+  <meta charset="UTF-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Apps</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <style>
+    @keyframes bounceLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    @keyframes pulseButton {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .logo-anim { animation: bounceLogo 2s infinite; }
+    .btn-anim { animation: pulseButton 2s infinite; }
+
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    input {
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 5px rgba(59,130,246,0.5);
+    }
+
+    .error-message {
+      color: #e53e3e;
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+      display: none;
+    }
+
+    .error {
+      border-color: #e53e3e;
+    }
+
+    .success {
+      border-color: #38a169;
+    }
+
+    @media (max-width: 768px) {
+      header .container {
+        flex-direction: column;
+        text-align: center;
+      }
+      main .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 992px) {
+      header .container {
+        flex-direction: column;
+        text-align: center;
+      }
+      main .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 993px) {
+      header .container {
+        flex-direction: row;
+        text-align: left;
+      }
+      main .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-blue-500 to-blue-700 text-gray-800 font-sans">
+  <header class="bg-blue-500 text-white py-16">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+      <div class="text-center md:text-left">
+        <h1 class="text-4xl font-bold">
+          <img src="img/logo.png" class="logo-anim" alt="Logo">
+        </h1>
+        <h2 class="text-3xl font-bold mt-4 animate__animated animate__fadeInLeft">
+          С помощью нас <br/> Вы сможете создать то, о чем <br/>
+          <span class="text-yellow-400">желаете!</span>
+        </h2>
+        <p class="mt-4 text-lg">
+          Наши возможности и опыт позволят Вам достичь огромного успеха. Мы верим в вас! И знаем это на все 100%. Вас не остановить!
+        </p>
+        <button class="mt-6 bg-yellow-400 text-blue-900 font-bold py-2 px-6 rounded hover:bg-yellow-500 btn-anim">
+          Узнать больше...
+        </button>
+      </div>
+      <div class="mt-8 md:mt-0 animate__animated animate__fadeInRight">
+        <img src="img/header-img.png" alt="Header Image">
+      </div>
+    </div>
+  </header>
+
+  <main class="bg-white py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center mb-12">
+        Что Вам необходимо?
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div class="card">
+          <img src="img/f3.png">
+          <h3 class="text-lg font-bold">Первый блок</h3>
+          <p class="text-gray-600">Lorem ipsum dolor sit amet...</p>
+        </div>
+        <div class="card">
+          <img src="img/f4.png">
+          <h3 class="text-lg font-bold">Второй блок</h3>
+          <p class="text-gray-600">
+            Lorem ipsum dolor sit amet consectetur<br/>
+            adipisicing elit
+          </p>
+        </div>
+        <div class="card">
+          <img src="img/f5.png">
+          <h3 class="text-lg font-bold">Третий блок</h3>
+          <p class="text-gray-600">
+            Lorem ipsum dolor sit amet consectetur<br/>
+            adipisicing elit
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- НОВЫЙ БЛОК: Форма заказа продукта -->
+  <section class="bg-gray-100 py-16" id="product-order">
+    <div class="container mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center mb-8">
+        Форма заказа продукта
+      </h2>
+      <div class="max-w-2xl mx-auto bg-white p-8 rounded shadow">
+        <form id="productForm" class="space-y-6">
+          <div>
+            <label class="block text-gray-700 font-bold mb-2" for="productName">
+              Название продукта <span class="text-red-500">*</span>
+            </label>
+            <input class="w-full border border-gray-300 rounded py-2 px-4 focus:outline-none" 
+                   id="productName" 
+                   name="productName" 
+                   type="text"
+                   placeholder="Введите название продукта">
+            <div class="error-message" id="productNameError">Пожалуйста, введите название продукта</div>
+          </div>
+
+          <div>
+            <label class="block text-gray-700 font-bold mb-2" for="productType">
+              Тип продукта <span class="text-red-500">*</span>
+            </label>
+            <select class="w-full border border-gray-300 rounded py-2 px-4 focus:outline-none" 
+                    id="productType" 
+                    name="productType">
+              <option value="">Выберите тип продукта</option>
+              <option value="software">Программное обеспечение</option>
+              <option value="mobile">Мобильное приложение</option>
+              <option value="web">Веб-приложение</option>
+              <option value="consulting">Консалтинг</option>
+            </select>
+            <div class="error-message" id="productTypeError">Пожалуйста, выберите тип продукта</div>
+          </div>
+
+          <div>
+            <label class="block text-gray-700 font-bold mb-2" for="quantity">
+              Количество <span class="text-red-500">*</span>
+            </label>
+            <input class="w-full border border-gray-300 rounded py-2 px-4 focus:outline-none" 
+                   id="quantity" 
+                   name="quantity" 
+                   type="number" 
+                   min="1" 
+                   max="100"
+                   placeholder="От 1 до 100">
+            <div class="error-message" id="quantityError">Пожалуйста, введите количество от 1 до 100</div>
+          </div>
+
+          <div>
+            <label class="block text-gray-700 font-bold mb-2" for="deliveryDate">
+              Желаемая дата доставки <span class="text-red-500">*</span>
+            </label>
+            <input class="w-full border border-gray-300 rounded py-2 px-4 focus:outline-none" 
+                   id="deliveryDate" 
+                   name="deliveryDate" 
+                   type="date">
+            <div class="error-message" id="deliveryDateError">Пожалуйста, выберите дату доставки</div>
+          </div>
+
+          <div>
+            <label class="block text-gray-700 font-bold mb-2" for="email">
+              Email для связи <span class="text-red-500">*</span>
+            </label>
+            <input class="w-full border border-gray-300 rounded py-2 px-4 focus:outline-none" 
+                   id="productEmail" 
+                   name="email" 
+                   type="email"
+                   placeholder="example@email.com">
+            <div class="error-message" id="emailError">Пожалуйста, введите корректный email</div>
+          </div>
+
+          <div>
+            <label class="block text-gray-700 font-bold mb-2" for="comments">
+              Дополнительные комментарии
+            </label>
+            <textarea class="w-full border border-gray-300 rounded py-2 px-4 focus:outline-none" 
+                      id="comments" 
+                      name="comments" 
+                      rows="3"
+                      placeholder="Ваши пожелания и комментарии..."></textarea>
+          </div>
+
+          <div class="flex items-center">
+            <input class="mr-2" type="checkbox" id="agreeTerms" name="agreeTerms">
+            <label for="agreeTerms">Я согласен с условиями обработки данных</label>
+            <div class="error-message ml-2" id="termsError">Необходимо согласие с условиями</div>
+          </div>
+
+          <button class="w-full bg-green-500 text-white font-bold py-3 px-4 rounded hover:bg-green-600 transition duration-300" 
+                  type="submit">
+            <i class="fas fa-shopping-cart mr-2"></i>Заказать продукт
+          </button>
+        </form>
+
+        <!-- Место для вывода данных формы -->
+        <div id="formResults" class="mt-8 p-4 bg-blue-50 rounded hidden">
+          <h3 class="text-lg font-bold text-blue-800 mb-2">Данные вашего заказа:</h3>
+          <div id="resultsContent" class="text-gray-700"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Существующая форма обратного звонка (с добавленной HTML5 валидацией) -->
+  <section class="bg-blue-100 py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center mb-12">
+        Форма заказа обратного звонка
+      </h2>
+      <form class="max-w-lg mx-auto bg-white p-8 rounded shadow">
+        <div class="mb-4">
+          <label class="block text-gray-700 font-bold mb-2" for="name">Имя</label>
+          <input class="w-full border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                 id="name" 
+                 type="text"
+                 required
+                 minlength="2"
+                 placeholder="Введите ваше имя"/>
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 font-bold mb-2" for="email">Введите свой Email</label>
+          <input class="w-full border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                 id="email" 
+                 type="email"
+                 required
+                 placeholder="example@email.com"/>
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 font-bold mb-2" for="phone">Телефон</label>
+          <input class="w-full border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                 id="phone" 
+                 type="tel"
+                 required
+                 pattern="[\+]\d{1,3}\s?\(?\d{1,4}\)?[\s.-]?\d{1,4}[\s.-]?\d{1,9}"
+                 placeholder="+7 (XXX) XXX-XX-XX"/>
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 font-bold mb-2" for="topic">Какая тема вас интересует?</label>
+          <input class="w-full border border-gray-300 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                 id="topic" 
+                 type="text"
+                 required
+                 placeholder="Тема обсуждения"/>
+        </div>
+        <button class="w-full bg-yellow-400 text-blue-900 font-bold py-2 px-4 rounded hover:bg-yellow-500" type="submit">
+          Отправить вопрос!
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-gradient-to-b from-blue-700 to-blue-900 text-white py-4">
+    <div class="container mx-auto text-center">
+      <p>© Все на этом сайте защищено</p>
+    </div>
+  </footer>
+
+  <script>
+    // Валидация и обработка формы заказа продукта
+    document.getElementById('productForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Сброс предыдущих ошибок
+      clearErrors();
+      
+      // Получение значений полей
+      const productName = document.getElementById('productName').value.trim();
+      const productType = document.getElementById('productType').value;
+      const quantity = document.getElementById('quantity').value;
+      const deliveryDate = document.getElementById('deliveryDate').value;
+      const email = document.getElementById('productEmail').value.trim();
+      const agreeTerms = document.getElementById('agreeTerms').checked;
+      
+      let isValid = true;
+      
+      // Валидация названия продукта
+      if (!productName) {
+        showError('productName', 'Пожалуйста, введите название продукта');
+        isValid = false;
+      }
+      
+      // Валидация типа продукта
+      if (!productType) {
+        showError('productType', 'Пожалуйста, выберите тип продукта');
+        isValid = false;
+      }
+      
+      // Валидация количества
+      if (!quantity || quantity < 1 || quantity > 100) {
+        showError('quantity', 'Пожалуйста, введите корректное количество (1-100)');
+        isValid = false;
+      }
+      
+      // Валидация даты доставки
+      if (!deliveryDate) {
+        showError('deliveryDate', 'Пожалуйста, выберите дату доставки');
+        isValid = false;
+      } else {
+        const selectedDate = new Date(deliveryDate);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        
+        if (selectedDate < today) {
+          showError('deliveryDate', 'Дата доставки не может быть в прошлом');
+          isValid = false;
+        }
+      }
+      
+      // Валидация email
+      if (!email) {
+        showError('productEmail', 'Пожалуйста, введите email');
+        isValid = false;
+      } else if (!isValidEmail(email)) {
+        showError('productEmail', 'Пожалуйста, введите корректный email');
+        isValid = false;
+      }
+      
+      // Валидация согласия с условиями
+      if (!agreeTerms) {
+        showError('agreeTerms', 'Необходимо согласие с условиями обработки данных');
+        isValid = false;
+      }
+      
+      // Если форма валидна
+      if (isValid) {
+        // Создаем объект с данными формы
+        const formData = {
+          productName,
+          productType,
+          quantity,
+          deliveryDate,
+          email,
+          comments: document.getElementById('comments').value.trim(),
+          timestamp: new Date().toLocaleString()
+        };
+        
+        // Сохраняем в localStorage
+        localStorage.setItem('productOrder', JSON.stringify(formData));
+        
+        // Выводим данные на страницу
+        displayFormResults(formData);
+        
+        // Очищаем форму
+        this.reset();
+        
+        // Показываем сообщение об успехе
+        alert('Заказ успешно оформлен! Данные сохранены в localStorage.');
+      }
+    });
+    
+    // Функция для отображения ошибок
+    function showError(fieldId, message) {
+      const errorElement = document.getElementById(fieldId + 'Error');
+      const inputElement = document.getElementById(fieldId);
+      
+      if (errorElement && inputElement) {
+        errorElement.textContent = message;
+        errorElement.style.display = 'block';
+        inputElement.classList.add('error');
+        inputElement.classList.remove('success');
+      }
+    }
+    
+    // Функция для очистки ошибок
+    function clearErrors() {
+      const errorMessages = document.querySelectorAll('.error-message');
+      const inputs = document.querySelectorAll('input, select, textarea');
+      
+      errorMessages.forEach(error => {
+        error.style.display = 'none';
+      });
+      
+      inputs.forEach(input => {
+        input.classList.remove('error', 'success');
+      });
+    }
+    
+    // Функция для валидации email
+    function isValidEmail(email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(email);
+    }
+    
+    // Функция для отображения результатов формы
+    function displayFormResults(data) {
+      const resultsDiv = document.getElementById('formResults');
+      const contentDiv = document.getElementById('resultsContent');
+      
+      // Форматируем дату для отображения
+      const deliveryDate = new Date(data.deliveryDate);
+      const formattedDate = deliveryDate.toLocaleDateString('ru-RU', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      
+      // Получаем название типа продукта
+      const productTypeNames = {
+        'software': 'Программное обеспечение',
+        'mobile': 'Мобильное приложение',
+        'web': 'Веб-приложение',
+        'consulting': 'Консалтинг'
+      };
+      
+      // Создаем HTML для отображения данных
+      contentDiv.innerHTML = `
+        <p><strong>Название продукта:</strong> ${data.productName}</p>
+        <p><strong>Тип продукта:</strong> ${productTypeNames[data.productType] || data.productType}</p>
+        <p><strong>Количество:</strong> ${data.quantity}</p>
+        <p><strong>Дата доставки:</strong> ${formattedDate}</p>
+        <p><strong>Email для связи:</strong> ${data.email}</p>
+        ${data.comments ? `<p><strong>Комментарии:</strong> ${data.comments}</p>` : ''}
+        <p><strong>Время заказа:</strong> ${data.timestamp}</p>
+        <p class="mt-4 text-green-600 font-bold">✓ Ваш заказ успешно оформлен!</p>
+      `;
+      
+      // Показываем блок с результатами
+      resultsDiv.classList.remove('hidden');
+      
+      // Автоматически скрываем результаты через 10 секунд
+      setTimeout(() => {
+        resultsDiv.classList.add('hidden');
+      }, 10000);
+    }
+    
+    // Загружаем предыдущие данные из localStorage при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedData = localStorage.getItem('productOrder');
+      if (savedData) {
+        try {
+          const data = JSON.parse(savedData);
+          displayFormResults(data);
+        } catch (e) {
+          console.error('Ошибка при загрузке данных из localStorage:', e);
+        }
+      }
+    });
+    
+    // ДОПОЛНИТЕЛЬНЫЙ JAVASCRIPT ДЛЯ ИЗМЕНЕНИЯ CSS СТИЛЕЙ
+    
+    // 1. Изменение цвета кнопки "Узнать больше" при клике
+    const learnMoreBtn = document.querySelector('.btn-anim');
+    let isOriginalColor = true;
+    
+    learnMoreBtn.addEventListener('click', function() {
+      if (isOriginalColor) {
+        this.style.backgroundColor = '#10B981'; // зеленый
+        this.style.color = '#ffffff';
+        this.innerHTML = 'Изменено! <i class="fas fa-check ml-2"></i>';
+      } else {
+        this.style.backgroundColor = '#FBBF24'; // исходный желтый
+        this.style.color = '#1E40AF'; // исходный синий
+        this.innerHTML = 'Узнать больше...';
+      }
+      isOriginalColor = !isOriginalColor;
+      
+      // Возвращаем исходный цвет через 3 секунды
+      setTimeout(() => {
+        if (!isOriginalColor) {
+          this.style.backgroundColor = '#FBBF24';
+          this.style.color = '#1E40AF';
+          this.innerHTML = 'Узнать больше...';
+          isOriginalColor = true;
+        }
+      }, 3000);
+    });
+    
+    // 2. Анимация карточек при клике на заголовок секции
+    const sectionTitle = document.querySelector('main h2');
+    const cards = document.querySelectorAll('.card');
+    
+    sectionTitle.addEventListener('click', function() {
+      // Добавляем класс для анимации
+      this.classList.add('animate__animated', 'animate__pulse');
+      
+      // Меняем цвет заголовка
+      const colors = ['#3B82F6', '#EF4444', '#10B981', '#F59E0B'];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      this.style.color = randomColor;
+      
+      // Анимируем карточки
+      cards.forEach((card, index) => {
+        setTimeout(() => {
+          card.style.transform = 'scale(1.05)';
+          card.style.boxShadow = '0 15px 30px rgba(0,0,0,0.3)';
+          
+          // Возвращаем исходное состояние через 1 секунду
+          setTimeout(() => {
+            card.style.transform = '';
+            card.style.boxShadow = '';
+          }, 1000);
+        }, index * 200);
+      });
+      
+      // Убираем класс анимации после завершения
+      setTimeout(() => {
+        this.classList.remove('animate__animated', 'animate__pulse');
+      }, 1000);
+    });
+    
+    // Добавляем курсор указателя для интерактивных элементов
+    sectionTitle.style.cursor = 'pointer';
+    
+    // Валидация в реальном времени для формы заказа продукта
+    const formInputs = document.querySelectorAll('#productForm input, #productForm select, #productForm textarea');
+    
+    formInputs.forEach(input => {
+      input.addEventListener('blur', function() {
+        validateSingleField(this);
+      });
+      
+      input.addEventListener('input', function() {
+        // Убираем ошибку при вводе
+        const errorElement = document.getElementById(this.id + 'Error');
+        if (errorElement && errorElement.style.display !== 'none') {
+          this.classList.remove('error');
+          errorElement.style.display = 'none';
+        }
+      });
+    });
+    
+    // Функция валидации отдельного поля
+    function validateSingleField(field) {
+      const value = field.value.trim();
+      const fieldId = field.id;
+      
+      // Пропускаем checkbox
+      if (field.type === 'checkbox') return;
+      
+      // Валидация в зависимости от типа поля
+      switch(fieldId) {
+        case 'productName':
+          if (value) {
+            field.classList.add('success');
+            field.classList.remove('error');
+          }
+          break;
+        case 'productEmail':
+          if (value && isValidEmail(value)) {
+            field.classList.add('success');
+            field.classList.remove('error');
+          }
+          break;
+        case 'quantity':
+          if (value && value >= 1 && value <= 100) {
+            field.classList.add('success');
+            field.classList.remove('error');
+          }
+          break;
+        case 'deliveryDate':
+          if (value) {
+            const selectedDate = new Date(value);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            if (selectedDate >= today) {
+              field.classList.add('success');
+              field.classList.remove('error');
+            }
+          }
+          break;
+        default:
+          if (value) {
+            field.classList.add('success');
+            field.classList.remove('error');
+          }
+      }
+    }
+  </script>
+</body>
+</html>
